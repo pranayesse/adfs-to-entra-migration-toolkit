@@ -1,0 +1,368 @@
+{
+    "schemaVersion":  "1.0",
+    "tool":  "AdfsToEntra",
+    "exportedAt":  "2026-11-30T00:00:00.0000000Z",
+    "farm":  {
+                 "hostName":  "adfs.contoso.com",
+                 "identifier":  "http://adfs.contoso.com/adfs/services/trust",
+                 "computerName":  "LAB-ADFS01",
+                 "farmBehaviorLevel":  "4"
+             },
+    "relyingParties":  [
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "HR Portal",
+                               "enabled":  true,
+                               "identifiers":  [
+                                                   "https://hr.contoso.com/saml"
+                                               ],
+                               "protocol":  "SAML",
+                               "wsFedEndpoint":  null,
+                               "samlEndpoints":  [
+                                                     {
+                                                         "binding":  "POST",
+                                                         "protocol":  "SAMLAssertionConsumer",
+                                                         "location":  "https://hr.contoso.com/saml/acs",
+                                                         "responseLocation":  null,
+                                                         "index":  0,
+                                                         "isDefault":  true
+                                                     },
+                                                     {
+                                                         "binding":  "Redirect",
+                                                         "protocol":  "SAMLLogout",
+                                                         "location":  "https://hr.contoso.com/saml/logout",
+                                                         "responseLocation":  null,
+                                                         "index":  0,
+                                                         "isDefault":  false
+                                                     }
+                                                 ],
+                               "issuanceTransformRules":  "@RuleTemplate = \"LdapClaims\"\n@RuleName = \"Send LDAP attributes\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname\", Issuer == \"AD AUTHORITY\"]\n =\u003e issue(store = \"Active Directory\", types = (\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\", \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname\", \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname\", \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name\"), query = \";mail,givenName,sn,displayName;{0}\", param = c.Value);\n\n@RuleTemplate = \"MapClaims\"\n@RuleName = \"Email as NameID\"\nc:[Type == \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\"]\n =\u003e issue(Type = \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\", Issuer = c.Issuer, OriginalIssuer = c.OriginalIssuer, Value = c.Value, ValueType = c.ValueType, Properties[\"http://schemas.xmlsoap.org/ws/2005/05/identity/claimproperties/format\"] = \"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress\");",
+                               "issuanceAuthorizationRules":  "",
+                               "additionalAuthenticationRules":  "",
+                               "accessControlPolicyName":  "Permit everyone",
+                               "accessControlPolicyParameters":  null,
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+                               "encryptClaims":  false,
+                               "encryptionCertificate":  null,
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           },
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "Expense Reporting",
+                               "enabled":  true,
+                               "identifiers":  [
+                                                   "urn:contoso:expenses"
+                                               ],
+                               "protocol":  "WS-Fed",
+                               "wsFedEndpoint":  "https://expenses.contoso.com/signin-wsfed",
+                               "samlEndpoints":  [
+
+                                                 ],
+                               "issuanceTransformRules":  "@RuleTemplate = \"LdapClaims\"\n@RuleName = \"UPN and groups\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname\", Issuer == \"AD AUTHORITY\"]\n =\u003e issue(store = \"Active Directory\", types = (\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn\", \"http://schemas.microsoft.com/ws/2008/06/identity/claims/role\"), query = \";userPrincipalName,tokenGroups(SAMAccountName);{0}\", param = c.Value);",
+                               "issuanceAuthorizationRules":  "",
+                               "additionalAuthenticationRules":  "",
+                               "accessControlPolicyName":  "Permit specific group",
+                               "accessControlPolicyParameters":  {
+                                                                     "GroupParameter":  [
+                                                                                            "CONTOSO\\Expense-Users"
+                                                                                        ]
+                                                                 },
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+                               "encryptClaims":  false,
+                               "encryptionCertificate":  null,
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           },
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "Legacy Payroll",
+                               "enabled":  true,
+                               "identifiers":  [
+                                                   "https://payroll.contoso.local/sso"
+                                               ],
+                               "protocol":  "SAML",
+                               "wsFedEndpoint":  null,
+                               "samlEndpoints":  [
+                                                     {
+                                                         "binding":  "POST",
+                                                         "protocol":  "SAMLAssertionConsumer",
+                                                         "location":  "http://payroll.contoso.local/sso/acs",
+                                                         "responseLocation":  null,
+                                                         "index":  0,
+                                                         "isDefault":  true
+                                                     },
+                                                     {
+                                                         "binding":  "Artifact",
+                                                         "protocol":  "SAMLAssertionConsumer",
+                                                         "location":  "https://payroll.contoso.local/sso/artifact",
+                                                         "responseLocation":  null,
+                                                         "index":  1,
+                                                         "isDefault":  false
+                                                     }
+                                                 ],
+                               "issuanceTransformRules":  "@RuleTemplate = \"LdapClaims\"\n@RuleName = \"UPN\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname\", Issuer == \"AD AUTHORITY\"]\n =\u003e issue(store = \"Active Directory\", types = (\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn\"), query = \";userPrincipalName;{0}\", param = c.Value);\n\n@RuleName = \"Payroll ID from SQL\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname\"]\n =\u003e issue(store = \"PayrollSQL\", types = (\"http://payroll.contoso.com/claims/employeenumber\"), query = \"SELECT EmployeeNumber FROM dbo.Staff WHERE Login = {0}; -- lookup\", param = c.Value);",
+                               "issuanceAuthorizationRules":  "",
+                               "additionalAuthenticationRules":  "",
+                               "accessControlPolicyName":  "Permit everyone",
+                               "accessControlPolicyParameters":  null,
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  "http://www.w3.org/2000/09/xmldsig#rsa-sha1",
+                               "encryptClaims":  false,
+                               "encryptionCertificate":  null,
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           },
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "Engineering Wiki",
+                               "enabled":  true,
+                               "identifiers":  [
+                                                   "https://wiki.contoso.com/"
+                                               ],
+                               "protocol":  "SAML",
+                               "wsFedEndpoint":  null,
+                               "samlEndpoints":  [
+                                                     {
+                                                         "binding":  "POST",
+                                                         "protocol":  "SAMLAssertionConsumer",
+                                                         "location":  "https://wiki.contoso.com/saml/SSO",
+                                                         "responseLocation":  null,
+                                                         "index":  0,
+                                                         "isDefault":  true
+                                                     }
+                                                 ],
+                               "issuanceTransformRules":  "@RuleTemplate = \"PassThroughClaims\"\n@RuleName = \"Pass through UPN\"\nc:[Type == \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn\"]\n =\u003e issue(claim = c);\n\n@RuleTemplate = \"PassThroughClaims\"\n@RuleName = \"Pass through name\"\nc:[Type == \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name\"]\n =\u003e issue(claim = c);",
+                               "issuanceAuthorizationRules":  "",
+                               "additionalAuthenticationRules":  "",
+                               "accessControlPolicyName":  "Permit everyone and require MFA",
+                               "accessControlPolicyParameters":  null,
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+                               "encryptClaims":  true,
+                               "encryptionCertificate":  {
+                                                             "subject":  "CN=wiki.contoso.com",
+                                                             "thumbprint":  "3F2A9C1D7E5B4A6F8C0D2E1B9A7C5D3E1F0A2B4C",
+                                                             "notAfter":  "2027-06-30T05:30:00.0000000+05:30",
+                                                             "rawData":  null
+                                                         },
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           },
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "Partner Portal",
+                               "enabled":  true,
+                               "identifiers":  [
+                                                   "https://partners.contoso.com/"
+                                               ],
+                               "protocol":  "SAML",
+                               "wsFedEndpoint":  null,
+                               "samlEndpoints":  [
+                                                     {
+                                                         "binding":  "POST",
+                                                         "protocol":  "SAMLAssertionConsumer",
+                                                         "location":  "https://partners.contoso.com/auth/saml",
+                                                         "responseLocation":  null,
+                                                         "index":  0,
+                                                         "isDefault":  true
+                                                     }
+                                                 ],
+                               "issuanceTransformRules":  "@RuleName = \"Strip domain from account name\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname\"]\n =\u003e issue(Type = \"http://partner.contoso.com/claims/username\", Value = RegExReplace(c.Value, \"(?i)^CONTOSO\\\\\", \"\"));\n\n@RuleTemplate = \"EmitGroupClaims\"\n@RuleName = \"Partner admins role\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/groupsid\", Value == \"S-1-5-21-1004336348-1177238915-682003330-1105\", Issuer == \"AD AUTHORITY\"]\n =\u003e issue(Type = \"http://schemas.microsoft.com/ws/2008/06/identity/claims/role\", Value = \"PartnerAdmin\", Issuer = c.Issuer, OriginalIssuer = c.OriginalIssuer, ValueType = c.ValueType);\n\n@RuleName = \"Flag users without email\"\nNOT EXISTS([Type == \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\"])\n =\u003e issue(Type = \"http://partner.contoso.com/claims/noemail\", Value = \"true\");",
+                               "issuanceAuthorizationRules":  "@RuleTemplate = \"Authorization\"\n@RuleName = \"Permit partner users group\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/groupsid\", Value == \"S-1-5-21-1004336348-1177238915-682003330-1110\", Issuer == \"AD AUTHORITY\"]\n =\u003e issue(Type = \"http://schemas.microsoft.com/authorization/claims/permit\", Value = \"PermitUsersWithClaim\");\n\n@RuleName = \"Deny via proxy\"\nc:[Type == \"http://schemas.microsoft.com/2012/01/requestcontext/claims/x-ms-proxy\"]\n =\u003e issue(Type = \"http://schemas.microsoft.com/authorization/claims/deny\", Value = \"DenyUsersWithClaim\");",
+                               "additionalAuthenticationRules":  "c:[Type == \"http://schemas.microsoft.com/ws/2012/01/insidecorporatenetwork\", Value == \"false\"]\n =\u003e issue(Type = \"http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod\", Value = \"http://schemas.microsoft.com/claims/multipleauthn\");",
+                               "accessControlPolicyName":  null,
+                               "accessControlPolicyParameters":  null,
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+                               "encryptClaims":  false,
+                               "encryptionCertificate":  null,
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           },
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "Sales Dashboard",
+                               "enabled":  true,
+                               "identifiers":  [
+                                                   "https://sales.contoso.com/sp"
+                                               ],
+                               "protocol":  "SAML",
+                               "wsFedEndpoint":  null,
+                               "samlEndpoints":  [
+                                                     {
+                                                         "binding":  "POST",
+                                                         "protocol":  "SAMLAssertionConsumer",
+                                                         "location":  "https://sales.contoso.com/sp/acs",
+                                                         "responseLocation":  null,
+                                                         "index":  0,
+                                                         "isDefault":  true
+                                                     }
+                                                 ],
+                               "issuanceTransformRules":  "@RuleTemplate = \"LdapClaims\"\n@RuleName = \"Sales attributes\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname\", Issuer == \"AD AUTHORITY\"]\n =\u003e issue(store = \"Active Directory\", types = (\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn\", \"http://sales.contoso.com/claims/region\", \"http://sales.contoso.com/claims/employeenumber\", \"http://sales.contoso.com/claims/department\"), query = \";userPrincipalName,extensionAttribute3,employeeNumber,department;{0}\", param = c.Value);\n\n@RuleName = \"Tenant constant\"\n =\u003e issue(Type = \"http://sales.contoso.com/claims/tenant\", Value = \"contoso-emea\");",
+                               "issuanceAuthorizationRules":  "",
+                               "additionalAuthenticationRules":  "",
+                               "accessControlPolicyName":  "Permit everyone and require MFA from extranet access",
+                               "accessControlPolicyParameters":  null,
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+                               "encryptClaims":  false,
+                               "encryptionCertificate":  null,
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           },
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "Old Timesheet",
+                               "enabled":  false,
+                               "identifiers":  [
+                                                   "https://timesheet.contoso.com/"
+                                               ],
+                               "protocol":  "SAML",
+                               "wsFedEndpoint":  null,
+                               "samlEndpoints":  [
+                                                     {
+                                                         "binding":  "POST",
+                                                         "protocol":  "SAMLAssertionConsumer",
+                                                         "location":  "https://timesheet.contoso.com/acs",
+                                                         "responseLocation":  null,
+                                                         "index":  0,
+                                                         "isDefault":  true
+                                                     }
+                                                 ],
+                               "issuanceTransformRules":  "@RuleTemplate = \"PassThroughClaims\"\n@RuleName = \"Pass through UPN\"\nc:[Type == \"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn\"]\n =\u003e issue(claim = c);",
+                               "issuanceAuthorizationRules":  "",
+                               "additionalAuthenticationRules":  "",
+                               "accessControlPolicyName":  "Permit everyone",
+                               "accessControlPolicyParameters":  null,
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  null,
+                               "encryptClaims":  false,
+                               "encryptionCertificate":  null,
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           },
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "Device Registration Service",
+                               "enabled":  true,
+                               "identifiers":  [
+                                                   "urn:ms-drs:adfs.contoso.com"
+                                               ],
+                               "protocol":  "Unknown",
+                               "wsFedEndpoint":  null,
+                               "samlEndpoints":  [
+
+                                                 ],
+                               "issuanceTransformRules":  "",
+                               "issuanceAuthorizationRules":  "",
+                               "additionalAuthenticationRules":  "",
+                               "accessControlPolicyName":  "Permit everyone",
+                               "accessControlPolicyParameters":  null,
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  null,
+                               "encryptClaims":  false,
+                               "encryptionCertificate":  null,
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           },
+                           {
+                               "kind":  "RelyingPartyTrust",
+                               "name":  "Microsoft Office 365 Identity Platform",
+                               "enabled":  true,
+                               "identifiers":  [
+                                                   "urn:federation:MicrosoftOnline"
+                                               ],
+                               "protocol":  "Unknown",
+                               "wsFedEndpoint":  null,
+                               "samlEndpoints":  [
+
+                                                 ],
+                               "issuanceTransformRules":  "@RuleName = \"Issue UPN\"\nc:[Type == \"http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname\"]\n =\u003e issue(store = \"Active Directory\", types = (\"http://schemas.xmlsoap.org/claims/UPN\"), query = \"samAccountName={0};userPrincipalName;{1}\", param = regexreplace(c.Value, \"(?\u003cdomain\u003e[^\\\\]+)\\\\(?\u003cuser\u003e.+)\", \"${user}\"), param = c.Value);",
+                               "issuanceAuthorizationRules":  "=\u003e issue(Type = \"http://schemas.microsoft.com/authorization/claims/permit\", Value = \"true\");",
+                               "additionalAuthenticationRules":  "",
+                               "accessControlPolicyName":  null,
+                               "accessControlPolicyParameters":  null,
+                               "claimsProviderName":  [
+                                                          "Active Directory"
+                                                      ],
+                               "signatureAlgorithm":  null,
+                               "encryptClaims":  false,
+                               "encryptionCertificate":  null,
+                               "requestSigningCertificates":  [
+
+                                                              ],
+                               "tokenLifetime":  0,
+                               "metadataUrl":  null,
+                               "samlResponseSignature":  "AssertionOnly",
+                               "notes":  null,
+                               "applicationGroupIdentifier":  null
+                           }
+                       ]
+}

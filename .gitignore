@@ -1,0 +1,5 @@
+# Assessment output can contain real tenant data; keep it out of git.
+adfs-entra-assessment-*/
+out/
+adfs-inventory*.json
+*.log
