@@ -12,17 +12,18 @@ jobs:
       matrix:
         shell: [powershell, pwsh]
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Install Pester 5
-        shell: ${{ matrix.shell }}
         run: |
           Set-PSRepository PSGallery -InstallationPolicy Trusted
           Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
 
       - name: Run tests
-        shell: ${{ matrix.shell }}
         run: |
           Import-Module Pester -MinimumVersion 5.5.0
           $cfg = New-PesterConfiguration
@@ -32,7 +33,6 @@ jobs:
           Invoke-Pester -Configuration $cfg
 
       - name: Sample assessment
-        shell: ${{ matrix.shell }}
         run: |
           Import-Module ./AdfsToEntra/AdfsToEntra.psd1
           Invoke-AdfsToEntraAssessment -InventoryPath ./samples/sample-inventory.json -OutputPath ./out
